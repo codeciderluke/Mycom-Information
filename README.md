@@ -127,6 +127,14 @@ print(data["meta"]["errors"])   # probes that failed, if any
 The Details panel, the text export and the PDF report all render from a single
 row source, so the three outputs cannot drift apart.
 
+## Design document
+
+[`docs/design-spec.md`](docs/design-spec.md) is the original design brief the
+first implementation was built from, translated from Korean. It is a historical
+record: later requirements overrode parts of it, and the document ends with a
+table of every place the shipped app deliberately diverges — most visibly the
+tabs, which the brief originally asked to remove.
+
 ## Platform support
 
 | Area | Windows | Linux | macOS |
