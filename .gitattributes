@@ -1,0 +1,8 @@
+# Normalise line endings across platforms.
+* text=auto eol=lf
+
+# Batch files must keep CRLF: cmd.exe mis-parses LF-only scripts.
+*.bat text eol=crlf
+
+# Never touch the licence text.
+LICENSE text eol=lf
