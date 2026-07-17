@@ -1,11 +1,13 @@
-# System Information Viewer
+# Mycom-Information
 
-A desktop dashboard that collects the hardware and software specifications of
-the machine it runs on, and exports them as JSON, plain text, or a printable A4
-PDF report.
+**System Information Viewer** — a desktop dashboard that collects the hardware
+and software specifications of the machine it runs on, and exports them as JSON,
+plain text, or a printable A4 PDF report.
 
 Built with PyQt5. Windows is the primary target; Linux and macOS are supported
 on a best-effort basis (see [Platform support](#platform-support)).
+
+![Hardware tab](docs/screenshots/hardware-dark.png)
 
 ## Features
 
@@ -20,6 +22,23 @@ on a best-effort basis (see [Platform support](#platform-support)).
   freezes while probing hardware.
 - **Degrades instead of crashing.** Any probe that fails on your platform is
   reported as `Unavailable`; the app never dies because one lookup failed.
+
+### Software tab
+
+![Software tab](docs/screenshots/software-dark.png)
+
+### Full specifications
+
+Press `Details` for every collected field, or click a card to focus one item.
+
+![Details panel](docs/screenshots/details-dark.png)
+
+### Light theme
+
+![Light theme](docs/screenshots/hardware-light.png)
+
+> Screenshots are rendered from a fictional sample machine, not from a real
+> system: the values, serial numbers and addresses shown are made up.
 
 ## What it collects
 
@@ -64,15 +83,21 @@ python -m venv .venv
 # .venv/bin/python system_info_viewer.py                  # Linux / macOS
 ```
 
+### Prebuilt executable
+
+A Windows executable is attached to each
+[release](https://github.com/codeciderluke/Mycom-Information/releases). It needs
+no Python installation.
+
 ## Building a release
 
 ```bat
 build.bat
 ```
 
-Produces a single self-contained executable at
-`dist/SystemInfoViewer.exe` using PyInstaller. The build script installs
-PyInstaller into the virtual environment if it is missing.
+Produces a single self-contained executable at `dist/SystemInfoViewer.exe` using
+PyInstaller. The build script installs PyInstaller into the virtual environment
+if it is missing.
 
 Because the application links against the GPL build of PyQt5, any binary you
 distribute must be accompanied by the corresponding source under the GPL — see
@@ -117,7 +142,7 @@ Resolution, refresh rate and scaling come from Qt on every platform. On Linux
 and macOS the monitor's EDID model name and physical size are not read, so those
 fields report `Unavailable`; everything else still works.
 
-Every external command runs with a timeout and a failure only marks that one
+Every external command runs with a timeout, and a failure only marks that one
 field unavailable.
 
 ## Licence
